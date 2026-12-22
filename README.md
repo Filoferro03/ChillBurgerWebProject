@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white" alt="MySQL"/>
   <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5.3"/>
   <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose"/>
   <img src="https://img.shields.io/badge/XAMPP-Localhost-FB7A24?logo=xampp&logoColor=white" alt="XAMPP"/>
 </p>
 
@@ -78,7 +79,7 @@ Built as an academic project at the **University of Bologna**, ChillBurger demon
 | **Frontend**    | HTML5, CSS3, JavaScript (ES6+), [Bootstrap 5.3](https://getbootstrap.com/)                           |
 | **Backend**     | [PHP 8.x](https://www.php.net/) with MVC-inspired template rendering                                |
 | **Database**    | [MySQL 8.0](https://www.mysql.com/) via MySQLi prepared statements                                  |
-| **Server**      | [XAMPP](https://www.apachefriends.org/) (Apache + MySQL)                                             |
+| **Server**      | [Docker Compose](https://docs.docker.com/compose/) (Apache + MariaDB) or [XAMPP](https://www.apachefriends.org/) |
 | **Icons**       | [Font Awesome 6.4](https://fontawesome.com/)                                                         |
 | **Typography**  | [Google Fonts — Nunito](https://fonts.google.com/specimen/Nunito), Leckerli One (custom)             |
 | **Design**      | Mobile-first responsive design with dedicated desktop/mobile layouts                                 |
@@ -159,6 +160,8 @@ ChillBurgerWebProject/
 ├── 📄 README.md                        # Project documentation
 ├── 📄 LICENSE                          # MIT License
 ├── 📄 ReportWeb.pdf                    # Academic project report
+├── 📄 docker-compose.yml               # Web + database containers
+├── 📂 docker/                          # Dockerfile, PHP and Apache config
 ├── 📂 mockup/                          # UI design mockups
 │   ├── 📂 dekstop/                     # Desktop wireframes
 │   └── 📂 mobile/                      # Mobile wireframes
@@ -310,7 +313,34 @@ erDiagram
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### 🐳 Quick start with Docker (recommended)
+
+The only requirement is [Docker](https://docs.docker.com/get-docker/) with Compose:
+
+```bash
+git clone https://github.com/Filoferro03/ChillBurgerWebProject.git
+cd ChillBurgerWebProject
+docker compose up -d --build
+```
+
+Then open <http://localhost:8080>. The database is created and filled with sample data on first start.
+
+| Demo account | Username      | Password           |
+|:-------------|:--------------|:-------------------|
+| Customer     | `mario.rossi` | `hashed_password1` |
+| Manager      | `admin`       | `password123`      |
+
+```bash
+docker compose stop       # stop, keeping orders and changes
+docker compose start      # start again
+docker compose down -v    # remove everything; the next "up" starts from the sample data
+```
+
+If port 8080 is taken, set another one: `CHILLBURGER_PORT=9000 docker compose up -d` (PowerShell: `$env:CHILLBURGER_PORT=9000; docker compose up -d`).
+
+### Manual setup with XAMPP
+
+#### Prerequisites
 
 | Requirement  | Version |
 |:-------------|:--------|
@@ -319,7 +349,7 @@ erDiagram
 | 🗄️ MySQL     | 8.0+    |
 | 🌐 Browser   | Modern  |
 
-### Installation
+#### Installation
 
 1. **Clone the repository** into your XAMPP `htdocs` directory:
    ```bash
@@ -337,9 +367,9 @@ erDiagram
    - Import `chillburger/db/DbPopulation.sql` to seed sample data
 
 4. **Configure the database connection** (if needed):
-   - Edit `chillburger/bootstrap.php` and update the connection parameters:
+   - The defaults are user `root`, no password, port `3307`. To change them, edit `chillburger/bootstrap.php`, for example the port:
      ```php
-     $dbh = new DatabaseHelper("localhost", "root", "", "chillburgerdb", 3306);
+     (int) (getenv("DB_PORT") ?: 3306)
      ```
 
 5. **Access the application**:

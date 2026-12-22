@@ -813,7 +813,7 @@ class DatabaseHelper
 
     public function getAllCategories()
     {
-        $query = " SELECT * FROM Categorie";
+        $query = " SELECT * FROM categorie";
         $stmt = $this->db->prepare($query);
         $stmt->execute();
         $result = $stmt->get_result();

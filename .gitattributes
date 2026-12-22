@@ -1,0 +1,2 @@
+# Keep LF on Windows too: the MariaDB client breaks on CRLF after DELIMITER
+*.sql text eol=lf

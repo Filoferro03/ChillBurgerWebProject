@@ -1,0 +1,39 @@
+name: chillburger
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:${CHILLBURGER_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: chillburger
+      DB_PASSWORD: chillburger
+      DB_NAME: chillburgerdb
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Not exposed outside Docker: only the web container can reach it
+  db:
+    image: mariadb:10.11
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    environment:
+      TZ: Europe/Rome
+      LANG: C.UTF-8
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: chillburgerdb
+      MARIADB_USER: chillburger
+      MARIADB_PASSWORD: chillburger
+    volumes:
+      # Run once, in alphabetical order, when the database is first created
+      - ./chillburger/db/chillburgerdbcreation.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./chillburger/db/DbPopulation.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
