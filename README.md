@@ -231,17 +231,17 @@ Keep the two accounts open side by side, using a private window for one of them.
 ## <a id="how-it-works" href="#how-it-works"><img src="docs/assets/icons/flow.svg" width="28" align="top" alt="#"></a> How it works
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
+%%{init: {"theme": "base", "flowchart": {"diagramPadding": 40}, "sequence": {"mirrorActors": false}, "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
 flowchart LR
     B["<b>Browser</b><br/>HTML, CSS, JavaScript"]
-    P["<b>Pages</b><br/>PHP and templates"]
     A["<b>JSON API</b><br/>api/*.php"]
     H["<b>DatabaseHelper</b><br/>db/database.php"]
     D[("<b>Database</b><br/>tables and triggers")]
-    B -- "opens a page" --> P
+    P["<b>Pages</b><br/>PHP and templates"]
     B -- "asks for data" --> A
     A --> H
     H -- "SQL" --> D
+    B -- "opens a page" --> P
     classDef brown fill:#9C6644,stroke:#7F5539,color:#fff
     class B,D brown
 ```

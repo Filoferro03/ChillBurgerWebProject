@@ -33,23 +33,20 @@ Then open <http://localhost:8080> and log in with one of the [demo accounts](../
 ## <a id="containers" href="#containers"><img src="../docs/assets/icons/flow.svg" width="28" align="top" alt="#"></a> What runs
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
+%%{init: {"theme": "base", "flowchart": {"diagramPadding": 40}, "sequence": {"mirrorActors": false}, "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
 flowchart LR
     B["<b>Browser</b><br/>localhost:8080"]
     subgraph docker["Docker"]
         W["<b>web</b><br/>PHP 8.2 and Apache"]
         D[("<b>db</b><br/>MariaDB 10.11")]
     end
-    Q["chillburgerdbcreation.sql<br/>DbPopulation.sql"]
-    B --> W
-    W --> D
-    Q -. "only on first start" .-> D
+    B --> W --> D
     classDef brown fill:#9C6644,stroke:#7F5539,color:#fff
     class W,D brown
 ```
 
 - **web** has a copy of the [chillburger/](../chillburger/README.md) folder and starts when the database is ready.
-- **db** can be reached only by `web`, not from your computer or from the network.
+- **db** runs the two [SQL files](../chillburger/db/README.md#files) on first start, to create the tables and the sample data. Only `web` can reach it, not your computer or the network.
 - The site answers only on the computer it runs on (`127.0.0.1`).
 
 ## <a id="commands" href="#commands"><img src="../docs/assets/icons/bolt.svg" width="28" align="top" alt="#"></a> Everyday commands

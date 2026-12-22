@@ -22,18 +22,15 @@ The templates are the HTML of the site. [base.php](base.php) is the frame around
 
 ## <a id="layout" href="#layout"><img src="../../docs/assets/icons/templates.svg" width="28" align="top" alt="#"></a> The layout
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
-flowchart LR
-    H["<b>head</b><br/>title, fonts,<br/>Bootstrap, icons"]
-    N["<b>header</b><br/>one for phones,<br/>one for wide screens"]
-    M["<b>main</b><br/>the template<br/>of the page"]
-    F["<b>footer</b><br/>social links"]
-    S["<b>scripts</b><br/>shared ones, then<br/>those of the page"]
-    H --> N --> M --> F --> S
-    classDef brown fill:#9C6644,stroke:#7F5539,color:#fff
-    class M brown
-```
+From top to bottom, every page is made of:
+
+| Part | What is in it |
+|:--|:--|
+| `<head>` | Title, fonts, Bootstrap, icons |
+| `<header>` | The navigation bar: one for phones, one for wide screens |
+| **`<main>`** | **The template of the page** |
+| `<footer>` | Social links |
+| Scripts | The shared ones, then those of the page |
 
 The header has two versions, `.mobile` and `.desktop`, and the [stylesheet](../css/README.md#breakpoints) shows one of them. Both change their icons with the [role](../README.md#roles) of the user.
 
