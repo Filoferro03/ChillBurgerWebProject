@@ -1,321 +1,172 @@
-<p align="center">
-  <img src="chillburger/resources/ChillBurgerLogo.webp" alt="ChillBurger Logo" width="200"/>
-</p>
-
-<h1 align="center">🍔 ChillBurger</h1>
+<a id="top"></a>
 
 <p align="center">
-  <strong>A full-featured e-commerce web application for a gourmet burger restaurant</strong>
+  <a href="#getting-started"><img src="docs/assets/banner.svg" width="100%" alt="ChillBurger: order it, customize it, track it. The online shop and back office of a burger restaurant"></a>
 </p>
 
 <p align="center">
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
-  <img src="https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white" alt="PHP 8.x"/>
-  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5.3"/>
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose"/>
-  <img src="https://img.shields.io/badge/XAMPP-Localhost-FB7A24?logo=xampp&logoColor=white" alt="XAMPP"/>
+  <a href="#getting-started"><img src="docs/assets/nav/btn-run.svg" height="46" alt="Run it"></a>&nbsp;
+  <a href="#screenshots"><img src="docs/assets/nav/btn-screenshots.svg" height="46" alt="Screenshots"></a>&nbsp;
+  <a href="#explore"><img src="docs/assets/nav/btn-explore.svg" height="46" alt="Explore the code"></a>&nbsp;
+  <a href="#demo-accounts"><img src="docs/assets/nav/btn-accounts.svg" height="46" alt="Demo accounts"></a>
 </p>
 
 <p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-project-structure">Project Structure</a> •
-  <a href="#-getting-started">Getting Started</a> •
-  <a href="#-screenshots">Screenshots</a> •
-  <a href="#-license">License</a>
+  <a href="chillburger/README.md"><img src="https://img.shields.io/badge/PHP_8-9C6644?logo=php&logoColor=white" alt="PHP 8"></a>
+  <a href="chillburger/db/README.md"><img src="https://img.shields.io/badge/MySQL_%2F_MariaDB-9C6644?logo=mariadb&logoColor=white" alt="MySQL / MariaDB"></a>
+  <a href="chillburger/js/README.md"><img src="https://img.shields.io/badge/JavaScript_ES6+-9C6644?logo=javascript&logoColor=white" alt="JavaScript ES6+"></a>
+  <a href="chillburger/css/README.md"><img src="https://img.shields.io/badge/Bootstrap_5.3-9C6644?logo=bootstrap&logoColor=white" alt="Bootstrap 5.3"></a>
+  <a href="docker/README.md"><img src="https://img.shields.io/badge/Docker_Compose-9C6644?logo=docker&logoColor=white" alt="Docker Compose"></a>
+  <a href="#xampp"><img src="https://img.shields.io/badge/XAMPP-9C6644?logo=xampp&logoColor=white" alt="XAMPP"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9C6644?labelColor=7F5539" alt="MIT license"></a>
 </p>
 
----
+ChillBurger is the website of a fictional burger restaurant. **Customers** browse the menu, change the ingredients of a burger, choose a delivery time and follow the order until it arrives. **The manager** takes care of orders, menu and stock.
 
-## 📖 About
+It is written in plain PHP and JavaScript, without a framework. The database does part of the work by itself: its [triggers](chillburger/db/README.md#triggers) keep prices, stock and notifications up to date. The interface is in Italian.
 
-**ChillBurger** is a dynamic, full-stack e-commerce web application designed for a gourmet burger restaurant. It provides a complete online ordering experience — from browsing the menu and customizing burgers with individual ingredients, to managing a shopping cart, placing orders, and leaving reviews. The platform also includes a dedicated **manager dashboard** for inventory management, order tracking, and real-time notifications.
+> **University project** for the *Web Technologies* course (a.y. 2024/2025), bachelor's degree in [Computer Science and Engineering](https://corsi.unibo.it/laurea/IngegneriaScienzeInformatiche) at the [University of Bologna](https://www.unibo.it/).
+>
+> *😎 **Small flex:** we received the highest possible score from the professors. 😎*
 
-> **University Project** — Developed as part of the *Web Technologies* course (A.Y. 2024/2025) at the [University of Bologna](https://www.unibo.it/).
+## <a id="screenshots" href="#screenshots"><img src="docs/assets/icons/screenshots.svg" width="28" align="top" alt="#"></a> Screenshots
 
-> **Bachelor Degree in [Computer Science and Engineering](https://corsi.unibo.it/laurea/IngegneriaScienzeInformatiche)**.
+<p align="center">
+  <img src="docs/screenshots/overview.webp" width="100%" alt="ChillBurger on a computer and on a phone">
+</p>
 
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/order.webp" alt="Order page with category filters and product cards"><br><b>Order</b>: filter by category and add with one click</td>
+    <td width="50%" valign="top"><img src="docs/screenshots/customize.webp" alt="Ingredients of a burger with minus and plus buttons"><br><b>Customize</b>: take an ingredient out or double it</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/order-details.webp" alt="Order details with the changes made to the burger, the total and the review"><br><b>Follow</b>: check an order and leave a review</td>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-orders.webp" alt="Manager page with the active orders and a button to move each one forward"><br><b>Manage</b>: move each order to its next step</td>
+  </tr>
+</table>
 
-Built as an academic project at the **University of Bologna**, ChillBurger demonstrates modern web development practices with a clean MVC-inspired architecture, responsive design, and a rich RESTful API layer.
+<details>
+<summary><b>More customer pages</b>: home, menu, cart, checkout, profile, notifications, reviews, login, about us</summary>
+<br>
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/home.webp" alt="Home page"><br>Home</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/menu.webp" alt="Menu page"><br>Menu</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/cart.webp" alt="Cart page"><br>Cart</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/checkout.webp" alt="Checkout page with delivery time and payment"><br>Checkout</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/profile.webp" alt="Profile page with the order history"><br>Profile</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/notifications.webp" alt="Customer notifications"><br>Notifications</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/reviews.webp" alt="Reviews page"><br>Reviews</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/login.webp" alt="Login and registration page"><br>Login</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/about.webp" alt="About us page"><br>About us</td>
+  </tr>
+</table>
+</details>
 
-*😎 **Small Flex:** We received the highest possible score from the professors. 😎*
+<details>
+<summary><b>More manager pages</b>: dashboard, menu, recipe, stock, notifications</summary>
+<br>
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-dashboard.webp" alt="Manager dashboard"><br>Dashboard</td>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-stock.webp" alt="Stock page with low and finished ingredients"><br>Stock</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-menu.webp" alt="Menu management page"><br>Menu</td>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-recipe.webp" alt="Form to edit a burger and its recipe"><br>Recipe of a burger</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/manager-notifications.webp" alt="Manager notifications about low stock"><br>Notifications</td>
+    <td width="50%"></td>
+  </tr>
+</table>
+</details>
 
----
+<details>
+<summary><b>On a phone</b></summary>
+<br>
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-home.webp" alt="Home page on a phone"><br>Home</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-menu.webp" alt="Menu on a phone"><br>Menu</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-order.webp" alt="Order page on a phone"><br>Order</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-customize.webp" alt="Burger customization on a phone"><br>Customize</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-cart.webp" alt="Cart on a phone"><br>Cart</td>
+    <td width="33%" valign="top"><img src="docs/screenshots/mobile-order-details.webp" alt="Order details on a phone"><br>Order details</td>
+  </tr>
+</table>
+</details>
 
-## ✨ Features
+## <a id="explore" href="#explore"><img src="docs/assets/icons/map.svg" width="28" align="top" alt="#"></a> Explore the project
 
-### 👤 Customer Experience
-- 🍔 **Interactive Menu** — Browse the full burger catalog with detailed ingredient lists
-- 🛠️ **Burger Customization** — Add, remove, or modify ingredients on any burger to create your perfect meal
-- 🛒 **Shopping Cart** — Add both stock products and custom creations, manage quantities
-- 💳 **Checkout & Payment** — Seamless checkout flow with order confirmation
-- 📦 **Order Tracking** — Real-time order status updates with state history
-- 🔔 **Notifications** — Get notified when your order status changes
-- ⭐ **Reviews** — Rate and review past orders with paginated display
-- 👤 **User Profile** — View order history and manage account details
+Every part of the project has its own page, with diagrams, examples and links to the code.
 
-### 🔧 Manager Dashboard
-- 📊 **Order Management** — View, filter, and update order statuses in real-time
-- 📋 **Menu Management** — Add, edit, or remove burgers and their compositions
-- 🧾 **Ingredient Management** — Create new ingredients with images and surcharge pricing
-- 📦 **Stock Control** — Monitor ingredient & product inventory with low-stock alerts
-- 🔔 **Low-Stock Notifications** — Automatic alerts when inventory drops below threshold
-- 🔍 **Order Detail View** — Full breakdown of each order including customizations
+<p align="center">
+  <a href="chillburger/README.md"><img src="docs/assets/cards/app.svg" width="400" alt="The application: Every page, who can use it and how an order moves forward"></a>
+  <a href="chillburger/api/README.md"><img src="docs/assets/cards/api.svg" width="400" alt="JSON API: Endpoints, parameters and examples you can run"></a>
+  <a href="chillburger/db/README.md"><img src="docs/assets/cards/database.svg" width="400" alt="Database: 14 tables, 18 triggers and the rules they enforce"></a>
+  <a href="chillburger/js/README.md"><img src="docs/assets/cards/javascript.svg" width="400" alt="JavaScript: Page scripts, shared helpers and how the UI updates"></a>
+  <a href="chillburger/template/README.md"><img src="docs/assets/cards/templates.svg" width="400" alt="Templates: The shared layout and how to add a new page"></a>
+  <a href="chillburger/css/README.md"><img src="docs/assets/cards/styles.svg" width="400" alt="Styles: Palette, fonts and the responsive layout"></a>
+  <a href="docker/README.md"><img src="docs/assets/cards/docker.svg" width="400" alt="Docker: Containers, settings and troubleshooting"></a>
+  <a href="mockup/README.md"><img src="docs/assets/cards/mockups.svg" width="400" alt="Mockups: The first wireframes next to the finished pages"></a>
+</p>
 
-### 🌐 General
-- 📱 **Fully Responsive** — Optimized for both desktop and mobile with adaptive navigation
-- 🔐 **Authentication** — Secure login & registration with role-based access (Customer / Manager)
-- 🎨 **Modern UI** — Clean design with Google Fonts (Nunito), Font Awesome icons, and smooth animations
+Or start from a question:
 
----
+| I want to know… | Go to |
+|:--|:--|
+| how an order goes from the cart to the front door | [Life of an order](chillburger/README.md#order-life) |
+| who computes the price of a customized burger | [Prices](chillburger/db/README.md#prices) |
+| what happens when an ingredient runs out | [Availability and stock](chillburger/db/README.md#stock) |
+| how to call the API from a terminal | [Try the API](chillburger/api/README.md#try-it) |
+| how to add a page to the site | [Add a page](chillburger/template/README.md#add-a-page) |
+| where the colours are | [Palette](chillburger/css/README.md#palette) |
+| how to change the port or read the logs | [Everyday commands](docker/README.md#commands) |
+| how much the site changed from the first sketches | [Design and result](mockup/README.md#desktop) |
 
-## 🛠️ Tech Stack
+## <a id="features" href="#features"><img src="docs/assets/icons/features.svg" width="28" align="top" alt="#"></a> Features
 
-| Layer           | Technology                                                                                           |
-|:----------------|:-----------------------------------------------------------------------------------------------------|
-| **Frontend**    | HTML5, CSS3, JavaScript (ES6+), [Bootstrap 5.3](https://getbootstrap.com/)                           |
-| **Backend**     | [PHP 8.x](https://www.php.net/) with MVC-inspired template rendering                                |
-| **Database**    | [MySQL 8.0](https://www.mysql.com/) via MySQLi prepared statements                                  |
-| **Server**      | [Docker Compose](https://docs.docker.com/compose/) (Apache + MariaDB) or [XAMPP](https://www.apachefriends.org/) |
-| **Icons**       | [Font Awesome 6.4](https://fontawesome.com/)                                                         |
-| **Typography**  | [Google Fonts — Nunito](https://fonts.google.com/specimen/Nunito), Leckerli One (custom)             |
-| **Design**      | Mobile-first responsive design with dedicated desktop/mobile layouts                                 |
+### <a id="for-customers" href="#for-customers"><img src="docs/assets/icons/customer.svg" width="24" align="top" alt="#"></a> For customers
 
----
+- **Menu**: 33 products in four categories, and a page for every burger with its ingredients.
+- **Customization**: take an ingredient out or add an extra portion; the price follows. [How it works](chillburger/js/README.md#customization)
+- **Checkout**: choose a free delivery time, today or in the next two days. The payment is simulated. [The rules](chillburger/README.md#rules)
+- **Order tracking**: a notification at every step, with a red dot on the bell. [Life of an order](chillburger/README.md#order-life)
+- **Reviews**: one for each order, once its delivery is confirmed.
 
-## 🏗️ Architecture
+### <a id="for-the-manager" href="#for-the-manager"><img src="docs/assets/icons/manager.svg" width="24" align="top" alt="#"></a> For the manager
 
-The application follows an **MVC-inspired architecture** with clear separation of concerns:
+- **Orders**: see the active ones and the history, and move each order to its next step.
+- **Menu**: add, edit and remove products, with photo, price and recipe.
+- **Stock**: search the ingredients, filter the ones running low and update quantities.
+- **Automatic availability**: how many burgers can still be sold depends on the ingredients left. [How it works](chillburger/db/README.md#stock)
+- **Alerts**: a notification for every new order and when a product or an ingredient drops to 3 or fewer.
 
-```mermaid
-graph TB
-    subgraph Client["🖥️ Client Browser"]
-        HTML["HTML5 Pages"]
-        CSS["CSS3 + Bootstrap 5"]
-        JS["JavaScript ES6+"]
-    end
+## <a id="tech-stack" href="#tech-stack"><img src="docs/assets/icons/stack.svg" width="28" align="top" alt="#"></a> Tech Stack
 
-    subgraph Server["⚙️ PHP Backend"]
-        direction TB
-        Pages["Page Controllers<br/>(index.php, menu.php, ...)"]
-        Bootstrap["bootstrap.php<br/>Session + DB Init"]
-        Templates["Template Engine<br/>(template/)"]
-        API["REST API Layer<br/>(api/)"]
-        Utils["Utility Functions<br/>(utils/)"]
-    end
+| Layer | Technology | Read more |
+|:--|:--|:--|
+| **Frontend** | HTML5, CSS3, JavaScript (ES6+), [Bootstrap 5.3](https://getbootstrap.com/) | [JavaScript](chillburger/js/README.md), [Styles](chillburger/css/README.md) |
+| **Backend** | [PHP 8](https://www.php.net/) without a framework, JSON API | [Application](chillburger/README.md), [API](chillburger/api/README.md), [Templates](chillburger/template/README.md) |
+| **Database** | [MySQL](https://www.mysql.com/) or [MariaDB](https://mariadb.org/): 14 tables, 18 triggers, 2 procedures | [Database](chillburger/db/README.md) |
+| **Server** | Apache, with [Docker Compose](https://docs.docker.com/compose/) or [XAMPP](https://www.apachefriends.org/) | [Docker](docker/README.md) |
+| **Icons and fonts** | [Font Awesome 6.4](https://fontawesome.com/), [Nunito](https://fonts.google.com/specimen/Nunito), [Leckerli One](https://fonts.google.com/specimen/Leckerli+One) | [Styles](chillburger/css/README.md#fonts) |
 
-    subgraph Database["🗄️ MySQL Database"]
-        direction TB
-        Tables["13 Tables<br/>Utenti, Prodotti, Ordini,<br/>Ingredienti, Recensioni, ..."]
-    end
+## <a id="getting-started" href="#getting-started"><img src="docs/assets/icons/run.svg" width="28" align="top" alt="#"></a> Getting Started
 
-    JS -- "Fetch API (JSON)" --> API
-    HTML -- "HTTP Request" --> Pages
-    Pages --> Bootstrap
-    Bootstrap --> Templates
-    Templates --> HTML
-    API --> Bootstrap
-    Bootstrap --> DB_Helper["DatabaseHelper<br/>(db/database.php)"]
-    DB_Helper -- "MySQLi Prepared<br/>Statements" --> Tables
+Run the site with **Docker** (nothing to configure) or with **XAMPP**, then log in with one of the [demo accounts](#demo-accounts). Keep the internet connection on: Bootstrap, icons and fonts are loaded from there.
 
-    style Client fill:#2d2d2d,stroke:#f7931e,color:#fff
-    style Server fill:#2d2d2d,stroke:#777bb4,color:#fff
-    style Database fill:#2d2d2d,stroke:#4479a1,color:#fff
-```
+### <a id="docker" href="#docker"><img src="docs/assets/icons/docker.svg" width="24" align="top" alt="#"></a> Option 1: Docker (recommended)
 
-### 🔄 Request Flow
-
-```mermaid
-sequenceDiagram
-    participant B as 🖥️ Browser
-    participant P as 📄 Page Controller
-    participant T as 🎨 Template
-    participant A as 🔌 API Endpoint
-    participant D as 🗄️ DatabaseHelper
-
-    Note over B,D: Page Load (Server-Side Rendering)
-    B->>P: GET /menu.php
-    P->>P: require bootstrap.php
-    P->>T: Load template/menu-main.php
-    T-->>B: Rendered HTML + CSS + JS
-
-    Note over B,D: Dynamic Interaction (Client-Side)
-    B->>A: fetch('/api/api-menu.php')
-    A->>A: require bootstrap.php
-    A->>D: $dbh->getAllProducts()
-    D-->>A: Result Set
-    A-->>B: JSON Response
-    B->>B: Update DOM
-```
-
----
-
-## 📁 Project Structure
-
-```
-ChillBurgerWebProject/
-├── 📄 README.md                        # Project documentation
-├── 📄 LICENSE                          # MIT License
-├── 📄 ReportWeb.pdf                    # Academic project report
-├── 📄 docker-compose.yml               # Web + database containers
-├── 📂 docker/                          # Dockerfile, PHP and Apache config
-├── 📂 mockup/                          # UI design mockups
-│   ├── 📂 dekstop/                     # Desktop wireframes
-│   └── 📂 mobile/                      # Mobile wireframes
-│
-└── 📂 chillburger/                     # 🔥 Main application
-    ├── 📄 index.php                    # Homepage entry point
-    ├── 📄 bootstrap.php                # Session init & DB connection
-    ├── 📄 login.php                    # Authentication handler
-    ├── 📄 menu.php                     # Menu page
-    ├── 📄 cart.php                     # Shopping cart
-    ├── 📄 checkout.php                 # Checkout & payment
-    ├── 📄 order_now.php                # Order placement
-    ├── 📄 profile.php                  # User profile
-    ├── 📄 reviews.php                  # Customer reviews
-    ├── 📄 about_us.php                 # About us page
-    ├── 📄 notifications.php            # User notifications
-    ├── 📄 burger-details.php           # Burger detail view
-    ├── 📄 edit-burger.php              # Burger customization
-    ├── 📄 manager.php                  # Manager dashboard
-    ├── 📄 manager_*.php                # Manager sub-pages
-    │
-    ├── 📂 api/                         # 🔌 RESTful API endpoints
-    │   ├── api-login.php               # Authentication API
-    │   ├── api-menu.php                # Menu data API
-    │   ├── api-cart.php                # Cart operations API
-    │   ├── api-orders.php              # Order management API
-    │   ├── api-reviews.php             # Reviews API
-    │   ├── api-profile.php             # Profile API
-    │   ├── api-notifications.php       # Notifications API
-    │   ├── api-burger-details.php      # Burger details API
-    │   ├── api-edit-burger.php         # Burger editing API
-    │   ├── api-manager-*.php           # Manager API endpoints
-    │   └── api-order-now.php           # Order placement API
-    │
-    ├── 📂 template/                    # 🎨 PHP view templates
-    │   ├── base.php                    # Master layout (header/footer/nav)
-    │   ├── homepage.php                # Homepage template
-    │   ├── login-form.php              # Login/register form
-    │   ├── menu-main.php               # Menu listing
-    │   ├── cart-view.php               # Cart display
-    │   ├── payment.php                 # Payment form
-    │   ├── profile-orders.php          # Order history
-    │   ├── manager_*.php               # Manager templates
-    │   └── access_denied.php           # 403 error page
-    │
-    ├── 📂 db/                          # 🗄️ Database layer
-    │   ├── database.php                # DatabaseHelper class (67KB, full DAL)
-    │   ├── ChillBurger.ddl             # Schema definition (DDL)
-    │   ├── chillburgerdbcreation.sql   # Database creation script
-    │   ├── DbPopulation.sql            # Sample data seed
-    │   └── ChillBurger.lun             # DB-MAIN model file
-    │
-    ├── 📂 js/                          # ⚡ Client-side JavaScript
-    │   ├── 📂 shared/                  # Shared modules
-    │   │   ├── components.js           # Reusable UI components
-    │   │   ├── utils.js                # Utility functions
-    │   │   └── animation-dot.js        # Notification dot animation
-    │   ├── menu.js                     # Menu page logic
-    │   ├── cart.js                     # Cart interactions
-    │   ├── checkout.js                 # Checkout flow
-    │   ├── login.js                    # Auth form handling
-    │   ├── edit-burger.js              # Burger customization UI
-    │   ├── manager*.js                 # Manager dashboard logic
-    │   └── ...                         # Additional page scripts
-    │
-    ├── 📂 css/                         # 🎨 Stylesheets
-    │   ├── style.css                   # Global styles
-    │   ├── menu_style.css              # Menu-specific styles
-    │   ├── manager_style.css           # Manager dashboard styles
-    │   ├── order_now_style.css         # Order page styles
-    │   └── ...                         # Additional stylesheets
-    │
-    ├── 📂 resources/                   # 🖼️ Static assets
-    │   ├── ChillBurgerLogo.webp        # Logo (desktop)
-    │   ├── ChillBurgerLogoMobile.webp  # Logo (mobile)
-    │   ├── ChillBurgerHomePage3.webp   # Hero image
-    │   ├── 📂 carousel/               # Homepage carousel images
-    │   ├── 📂 menu/                    # Menu category images
-    │   ├── 📂 products/               # Product photos
-    │   └── 📂 ingredients/            # Ingredient photos
-    │
-    ├── 📂 fonts/                       # ✏️ Custom fonts
-    │   └── LeckerliOne-Regular.ttf     # Leckerli One typeface
-    │
-    └── 📂 utils/                       # 🔧 PHP utilities
-        └── functions.php               # Session & auth helpers
-```
-
----
-
-## 🗃️ Database Schema
-
-The application uses a **relational MySQL database** with **13 interconnected tables**:
-
-```mermaid
-erDiagram
-    UTENTE ||--o{ ORDINE : places
-    UTENTE ||--o{ NOTIFICA : receives
-    ORDINE ||--o{ PERSONALIZZAZIONE : contains
-    ORDINE ||--o{ CARRELLO_PRODOTTI : includes
-    ORDINE ||--o{ MODIFICA_STATO : tracks
-    ORDINE ||--|| RECENSIONE : has
-    PRODOTTO ||--o{ PERSONALIZZAZIONE : "customized in"
-    PRODOTTO ||--o{ CARRELLO_PRODOTTI : "added to"
-    PRODOTTO }o--|| CATEGORIA : "belongs to"
-    PRODOTTO ||--o{ COMPOSIZIONE : "composed of"
-    INGREDIENTE ||--o{ COMPOSIZIONE : "used in"
-    INGREDIENTE ||--o{ MODIFICA_INGREDIENTE : "modified in"
-    PERSONALIZZAZIONE ||--o{ MODIFICA_INGREDIENTE : "has changes"
-    STATO_ORDINE ||--o{ MODIFICA_STATO : defines
-
-    UTENTE {
-        int idutente PK
-        varchar nome
-        varchar cognome
-        varchar username UK
-        varchar password
-        varchar tipo
-    }
-
-    PRODOTTO {
-        int idprodotto PK
-        varchar nome
-        decimal prezzo
-        boolean disponibilita
-        int idcategoria FK
-        varchar image
-    }
-
-    ORDINE {
-        int idordine PK
-        date data_ordine
-        time orario
-        decimal prezzo_totale
-        boolean completato
-        int idutente FK
-    }
-
-    INGREDIENTE {
-        int idingrediente PK
-        varchar nome
-        decimal sovrapprezzo
-        int giacenza
-        varchar image
-    }
-```
-
----
-
-## 🚀 Getting Started
-
-### 🐳 Quick start with Docker (recommended)
-
-The only requirement is [Docker](https://docs.docker.com/get-docker/) with Compose:
+You only need [Docker](https://docs.docker.com/get-docker/) with Compose.
 
 ```bash
 git clone https://github.com/Filoferro03/ChillBurgerWebProject.git
@@ -325,123 +176,123 @@ docker compose up -d --build
 
 Then open <http://localhost:8080>. The database is created and filled with sample data on first start.
 
-| Demo account | Username      | Password           |
-|:-------------|:--------------|:-------------------|
-| Customer     | `mario.rossi` | `hashed_password1` |
-| Manager      | `admin`       | `password123`      |
-
 ```bash
 docker compose stop       # stop, keeping orders and changes
 docker compose start      # start again
 docker compose down -v    # remove everything; the next "up" starts from the sample data
 ```
 
-If port 8080 is taken, set another one: `CHILLBURGER_PORT=9000 docker compose up -d` (PowerShell: `$env:CHILLBURGER_PORT=9000; docker compose up -d`).
+Port 8080 already taken? Use another one: `CHILLBURGER_PORT=9000 docker compose up -d`. The [Docker page](docker/README.md) has the PowerShell version, the logs and the solutions to common problems.
 
-### Manual setup with XAMPP
+### <a id="xampp" href="#xampp"><img src="docs/assets/icons/settings.svg" width="24" align="top" alt="#"></a> Option 2: XAMPP
 
-#### Prerequisites
+You need [XAMPP](https://www.apachefriends.org/) with PHP 8.0 or newer.
 
-| Requirement  | Version |
-|:-------------|:--------|
-| 🖥️ XAMPP     | 8.x+    |
-| 🐘 PHP       | 8.0+    |
-| 🗄️ MySQL     | 8.0+    |
-| 🌐 Browser   | Modern  |
-
-#### Installation
-
-1. **Clone the repository** into your XAMPP `htdocs` directory:
+1. **Clone the repository** into the `htdocs` folder of XAMPP:
    ```bash
-   cd /Applications/XAMPP/xamppfiles/htdocs  # macOS
+   cd /Applications/XAMPP/xamppfiles/htdocs   # macOS
    # cd C:\xampp\htdocs                       # Windows
    git clone https://github.com/Filoferro03/ChillBurgerWebProject.git
    ```
-
-2. **Start XAMPP** services:
-   - Launch **Apache** and **MySQL** from the XAMPP Control Panel
-
-3. **Create the database**:
-   - Open [phpMyAdmin](http://localhost/phpmyadmin)
-   - Import `chillburger/db/chillburgerdbcreation.sql` to create the schema
-   - Import `chillburger/db/DbPopulation.sql` to seed sample data
-
-4. **Configure the database connection** (if needed):
-   - The defaults are user `root`, no password, port `3307`. To change them, edit `chillburger/bootstrap.php`, for example the port:
-     ```php
-     (int) (getenv("DB_PORT") ?: 3306)
-     ```
-
-5. **Access the application**:
+2. **Start Apache and MySQL** from the XAMPP control panel.
+3. **Create the database**: open [phpMyAdmin](http://localhost/phpmyadmin) and import these two files, in this order:
+   1. [`chillburger/db/chillburgerdbcreation.sql`](chillburger/db/chillburgerdbcreation.sql) (tables, triggers and procedures)
+   2. [`chillburger/db/DbPopulation.sql`](chillburger/db/DbPopulation.sql) (sample data)
+4. **Check the port of MySQL**. The site connects as `root`, without a password, on port `3307`. XAMPP normally uses `3306`: in that case, change it in [`chillburger/bootstrap.php`](chillburger/bootstrap.php):
+   ```php
+   (int) (getenv("DB_PORT") ?: 3306)
    ```
-   http://localhost/ChillBurgerWebProject/chillburger/
-   ```
+5. **Open the site**: <http://localhost/ChillBurgerWebProject/chillburger/>
 
----
+### <a id="demo-accounts" href="#demo-accounts"><img src="docs/assets/icons/accounts.svg" width="24" align="top" alt="#"></a> Demo accounts
 
-## 📸 Screenshots
+The sample data includes these accounts, with both Docker and XAMPP.
 
-<details>
-<summary><strong>🖥️ Desktop Views</strong> (click to expand)</summary>
-<br/>
+| Role | Username | Password | What you find |
+|:--|:--|:--|:--|
+| **Manager** | `admin` | `password123` | Orders, menu, stock and notifications |
+| **Customer** | `mario.rossi` | `hashed_password1` | 2 past orders, 1 still to review |
+| **Customer** | `giuseppe.gialli` | `hashed_password4` | 3 past orders, 1 still to review |
+| **Customer** | `laura.bruni` | `hashed_password6` | 2 past orders, both reviewed |
+| **Customer** | `anna.verdi` | `hashed_password3` | 1 past order, reviewed |
+| **Customer** | `francesca.neri` | `hashed_password5` | No orders yet |
+| **Customer** | `marco.gallo` | `hashed_password7` | No orders yet |
 
-| Homepage | Menu | Order Now |
-|:--------:|:----:|:---------:|
-| ![Homepage](mockup/dekstop/hompage.png) | ![Menu](mockup/dekstop/menu.png) | ![Order Now](mockup/dekstop/order-now.png) |
+You can also register a new customer from the login page. This is a demo that stores passwords in plain text, so don't use a real one.
 
-| Login | Profile | Reviews |
-|:-----:|:-------:|:-------:|
-| ![Login](mockup/dekstop/login-register.png) | ![Profile](mockup/dekstop/profile.png) | ![Reviews](mockup/dekstop/reviews.png) |
+### <a id="tour" href="#tour"><img src="docs/assets/icons/map.svg" width="24" align="top" alt="#"></a> Suggested tour
 
-| Checkout | Notifications | Manager Dashboard |
-|:--------:|:-------------:|:-----------------:|
-| ![Checkout](mockup/dekstop/payment-checkout.png) | ![Notifications](mockup/dekstop/notifications.png) | ![Manager](mockup/dekstop/admin-home.png) |
+Keep the two accounts open side by side, using a private window for one of them.
 
-</details>
+1. **As `mario.rossi`**, open *Ordina ora* and add a burger with **+**. In the cart, press *Modifica* to change its ingredients, then go to the checkout. The payment is simulated: any number with 13 to 19 digits works, with a future date and a 3-digit CVV.
+2. **As `admin`**, open *Ordini* and move the new order forward until it is *Consegnato* (delivered).
+3. **Back as `mario.rossi`**, look at the notifications, confirm the delivery from the profile and leave a review.
 
-<details>
-<summary><strong>📱 Mobile Views</strong> (click to expand)</summary>
-<br/>
+## <a id="how-it-works" href="#how-it-works"><img src="docs/assets/icons/flow.svg" width="28" align="top" alt="#"></a> How it works
 
-| Homepage | Menu | Order Now |
-|:--------:|:----:|:---------:|
-| ![Homepage](mockup/mobile/homepage-mobile.png) | ![Menu](mockup/mobile/menu-mobile.png) | ![Order Now](mockup/mobile/order-now-mobile.png) |
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FFF8F0", "primaryTextColor": "#5A3A24", "primaryBorderColor": "#B08968", "lineColor": "#A3734A", "textColor": "#A3734A", "tertiaryColor": "#FFF8F0", "edgeLabelBackground": "#F3E2D0", "clusterBkg": "transparent", "clusterBorder": "#B08968", "titleColor": "#A3734A", "signalColor": "#A3734A", "signalTextColor": "#A3734A", "actorLineColor": "#B08968", "noteBkgColor": "#F3E2D0", "noteTextColor": "#5A3A24", "noteBorderColor": "#B08968"}}}%%
+flowchart LR
+    B["<b>Browser</b><br/>HTML, CSS, JavaScript"]
+    P["<b>Pages</b><br/>PHP and templates"]
+    A["<b>JSON API</b><br/>api/*.php"]
+    H["<b>DatabaseHelper</b><br/>db/database.php"]
+    D[("<b>Database</b><br/>tables and triggers")]
+    B -- "opens a page" --> P
+    B -- "asks for data" --> A
+    A --> H
+    H -- "SQL" --> D
+    classDef brown fill:#9C6644,stroke:#7F5539,color:#fff
+    class B,D brown
+```
 
-| Login | Profile | Reviews |
-|:-----:|:-------:|:-------:|
-| ![Login](mockup/mobile/login-register-mobile.png) | ![Profile](mockup/mobile/profile-mobile.png) | ![Reviews](mockup/mobile/reviews-mobile.png) |
+1. A **page** puts together the layout and one template, and sends it to the browser almost empty. [Templates](chillburger/template/README.md)
+2. Its **script** asks the API for the data and builds the content. [JavaScript](chillburger/js/README.md)
+3. The **API** checks the request and calls `DatabaseHelper`, the only class that talks to the database. [API](chillburger/api/README.md)
+4. The **database** stores the data and updates everything that depends on it. [Database](chillburger/db/README.md)
 
-</details>
+## <a id="project-structure" href="#project-structure"><img src="docs/assets/icons/folder.svg" width="28" align="top" alt="#"></a> Project structure
 
----
+<pre>
+ChillBurgerWebProject/
+├── <a href="chillburger/README.md">chillburger/</a>           the website
+│   ├── <a href="chillburger/api/README.md">api/</a>               JSON endpoints
+│   ├── <a href="chillburger/css/README.md">css/</a>               stylesheets
+│   ├── <a href="chillburger/db/README.md">db/</a>                schema, sample data, DatabaseHelper
+│   ├── <a href="chillburger/js/README.md">js/</a>                one script for each page
+│   ├── <a href="chillburger/template/README.md">template/</a>          layout and content of the pages
+│   ├── <a href="chillburger/README.md#folders">fonts/, resources/, utils/</a>
+│   └── <a href="chillburger/README.md#pages">*.php</a>              the pages
+├── <a href="docker/README.md">docker/</a>                image and server settings
+├── <a href="mockup/README.md">mockup/</a>                the first designs
+├── <a href="docs">docs/</a>                  pictures used in these pages
+├── <a href="docker-compose.yml">docker-compose.yml</a>     website and database containers
+├── <a href="ReportWeb.pdf">ReportWeb.pdf</a>          project report, in Italian
+└── <a href="LICENSE">LICENSE</a>
+</pre>
 
-## 🤝 Contributing
+## <a id="contributing" href="#contributing"><img src="docs/assets/icons/contribute.svg" width="28" align="top" alt="#"></a> Contributing
 
-Contributions are welcome! If you'd like to contribute:
+Contributions are welcome:
 
-1. 🍴 **Fork** the repository
-2. 🌿 **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. 💾 **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. 📤 **Push** to the branch (`git push origin feature/amazing-feature`)
-5. 🔁 **Open** a Pull Request
+1. **Fork** the repository and create a branch: `git checkout -b feature/amazing-feature`
+2. **Commit** your changes: `git commit -m 'Add amazing feature'`
+3. **Push** the branch: `git push origin feature/amazing-feature`
+4. **Open** a pull request
 
----
+## <a id="authors" href="#authors"><img src="docs/assets/icons/team.svg" width="28" align="top" alt="#"></a> Authors
 
-## 📝 License
+- **Daniel Ariyo**: [@DanAriyo](https://github.com/DanAriyo)
+- **Riccardo Balzani**: [@FrittatinaDiBucatini09](https://github.com/FrittatinaDiBucatini09)
+- **Filippo Ferretti**: [@Filoferro03](https://github.com/Filoferro03)
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+## <a id="license" href="#license"><img src="docs/assets/icons/license.svg" width="28" align="top" alt="#"></a> License
 
----
-
-## 👥 Authors
-
-- **Daniel Ariyo** - [@DanAriyo](https://github.com/DanAriyo)
-- **Riccardo Balzani** — [@FrittatinaDiBucatini09](https://github.com/FrittatinaDiBucatini09)
-- **Filippo Ferretti** - [@Filoferro03](https://github.com/Filoferro03)
-
+Released under the [MIT License](LICENSE).
 
 ---
 
 <p align="center">
-  Made with ❤️ and 🍔 at the <strong>University of Bologna</strong>
+  Made with ❤️ and 🍔 at the <strong>University of Bologna</strong><br>
+  <a href="#top">Back to top</a>
 </p>

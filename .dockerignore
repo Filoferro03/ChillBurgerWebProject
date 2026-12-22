@@ -2,3 +2,5 @@
 !chillburger
 !docker
 **/.DS_Store
+# Documentation is for GitHub, not for the web server
+**/README.md
