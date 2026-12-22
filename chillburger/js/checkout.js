@@ -455,9 +455,12 @@ document.addEventListener("DOMContentLoaded", () => {
       ) {
         displayGeneralMessage("Pagamento in elaborazione...", true);
 
-        setTimeout(() => {
-          if (confirmOrder()) {
-            updateCart();
+        setTimeout(async () => {
+          // Il nuovo carrello va creato solo dopo la conferma: se le due richieste
+          // partono insieme, può risultare pagato il carrello nuovo e vuoto
+          const confirmed = await confirmOrder().catch(() => false);
+          if (confirmed) {
+            await updateCart();
             displayGeneralMessage(
               "🎉 Pagamento confermato con successo! Il tuo ordine è in preparazione. Sarai reindirizzato al tuo profilo...",
               true
@@ -465,6 +468,11 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
               window.location.href = "profile.php";
             }, 2500);
+          } else {
+            displayGeneralMessage(
+              "Non è stato possibile confermare l'ordine. Scegli un altro orario e riprova.",
+              false
+            );
           }
         }, 2000);
       } else {

@@ -41,25 +41,6 @@ function displayOrderDetails(data) {
             });
         });
 
-        data.orderCustom.forEach(item => {
-            if (!customProductsMap.has(item.idpersonalizzazione)) {
-                customProductsMap.set(item.idpersonalizzazione, {
-                    idpersonalizzazione: item.idpersonalizzazione,
-                    idprodotto: item.idprodotto || '', 
-                    productName: item.nomeprodotto || 'Nome Prodotto N/D',
-                    productQuantity: item.quantita !== undefined ? item.quantita : 'N/D',
-                    productPrice: item.prezzo !== undefined ? parseFloat(item.prezzo).toFixed(2) : 'N/D',
-                    modifiche: []
-                });
-            }
-            if (item.nomeingrediente && item.azione) { 
-                customProductsMap.get(item.idpersonalizzazione).modifiche.push({
-                    ingredientName: item.nomeingrediente,
-                    action: item.azione
-                });
-            }
-        });
-
         customProductsMap.forEach(customProduct => {
             result += `
                 <div class="card shadow-sm mb-3"> 
