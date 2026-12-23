@@ -38,7 +38,8 @@ async function tryLogin(username, password) {
     console.log(json);
 
     if (json?.loginresult) {
-        getUserCart();
+        // Senza await il cambio pagina può annullare la richiesta (succede in Firefox)
+        await getUserCart();
         if (json.currentuser && json.currentuser.tipo === "venditore") { // "venditore" è l'admin
             window.location.href = 'manager.php'; // Reindirizza alla pagina manager
         } else {
