@@ -11,4 +11,11 @@ $dbh = new DatabaseHelper(
     getenv("DB_NAME") ?: "chillburgerdb",
     (int) (getenv("DB_PORT") ?: 3307)
 );
+
+// Every logged-in customer has a cart, even if the browser never sent the
+// "createCart" request that follows the login
+if (isUserLoggedIn() && isUserClient() && empty($_SESSION["idordine"])) {
+    $cart = $dbh->getUncompletedOrder($_SESSION["idutente"]);
+    setUserCart($cart ? $cart["idordine"] : $dbh->createEmptyOrder($_SESSION["idutente"]));
+}
 ?>
